@@ -1,0 +1,30 @@
+# security-reporting-executive-brief -- reproducible lab (under 30 minutes)
+#
+# The POC (v5-poc/security-reporting-executive-brief-poc.py) computes the
+# remediation-latency drift report from a findings register. The lab container
+# runs it against the embedded fixture or your own register export.
+#
+# Quick start:
+#   docker compose -f security-reporting-executive-brief-lab.yml run drift
+#
+# To use your own register (each finding needs: id, sev, class, publish, accept,
+# fix, retest dates in ISO format, and a reopened boolean):
+#   1. Export from your tracking board as a JSON array and save it next to this
+#      file as register.json.
+#   2. docker compose -f security-reporting-executive-brief-lab.yml run drift \
+#        python /work/poc.py --file /data/register.json
+#
+# Reading the output honestly: ALERT-A firing means the ask format or ownership
+# is failing (interview three remediation owners, do not nag); ALERT-B over 10%
+# reopened on one class means the evidence bar or the fix is wrong for that
+# class -- revisit the report template section, not the client.
+
+services:
+  drift:
+    image: python:3.12-alpine
+    working_dir: /work
+    volumes:
+      - ../v5-poc/security-reporting-executive-brief-poc.py:/work/poc.py:ro
+      - .:/data:ro
+    network_mode: none
+    command: python /work/poc.py
