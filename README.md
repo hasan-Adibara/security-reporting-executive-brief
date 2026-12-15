@@ -158,3 +158,14 @@ Against your own register the same shape appears; a rising B trend is the report
 ---
 
 **Hasan Adibara** -- Pentest Team Lead (MTN Irancell), Red Team Operations, Web & Network Penetration Testing. PTES / OWASP / MITRE ATT&CK.
+
+## The senior layer
+
+### Where it breaks at scale
+Finding-writing craft is the known skill; the senior surface is *narrative integrity across audiences* — the technical report, the executive brief, and the board deck must be the same truth at three resolutions, and the senior failure is the executive summary that says less than the findings or says something the findings do not. At scale the deliverable is a decision document: every brief answers "what should the reader decide," and if no decision is pending, the brief has no reader.
+
+### The advanced variant
+Two disciplines past the craft: *the impact-chain discipline* (every finding's business impact traced to a concrete scenario the client's own estate and data make real — "could lead to data breach" is the sound of a writer who did not finish the analysis), and *the remediation-negotiation stance* (write the fix the client's architecture can actually adopt, mark the ideal-versus-acceptable versions, and pre-answer the engineering pushback in the finding text — the senior report anticipates the meeting that will discuss it). The advanced validation is the acceptance test: does the client act, and does the action match what was written?
+
+### The hand-off
+The finding templates live here alongside `pentest-report-templates`; the scoring vocabulary is `cvss-scoring-guide`; the QA loop pairs with `security-team-leadership`; the governance consumption is `nist-csf-mapping-playbook`.
